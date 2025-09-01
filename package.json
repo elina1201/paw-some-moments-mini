@@ -1,0 +1,46 @@
+
+{
+  "name": "paw-some-moments",
+  "version": "1.0.0",
+  "description": "宠物管理小程序",
+  "main": "main.js",
+  "scripts": {
+    "dev:mp-weixin": "npx @dcloudio/cli -p mp-weixin",
+    "build:mp-weixin": "npx @dcloudio/cli build -p mp-weixin",
+    "dev:h5": "npx @dcloudio/cli",
+    "build:h5": "npx @dcloudio/cli build",
+    "dev:app": "npx @dcloudio/cli -p app",
+    "build:app": "npx @dcloudio/cli build -p app"
+  },
+  "dependencies": {
+    "@dcloudio/uni-app": "^3.0.0",
+    "@dcloudio/uni-app-plus": "^3.0.0",
+    "@dcloudio/uni-components": "^3.0.0",
+    "@dcloudio/uni-h5": "^3.0.0",
+    "@dcloudio/uni-mp-alipay": "^3.0.0",
+    "@dcloudio/uni-mp-baidu": "^3.0.0",
+    "@dcloudio/uni-mp-kuaishou": "^3.0.0",
+    "@dcloudio/uni-mp-lark": "^3.0.0",
+    "@dcloudio/uni-mp-qq": "^3.0.0",
+    "@dcloudio/uni-mp-toutiao": "^3.0.0",
+    "@dcloudio/uni-mp-weixin": "^3.0.0",
+    "@dcloudio/uni-quickapp-webview": "^3.0.0",
+    "@dcloudio/uni-ui": "^1.4.20",
+    "vue": "^3.2.45",
+    "vue-i18n": "^9.1.9",
+    "pinia": "^2.0.28"
+  },
+  "devDependencies": {
+    "@dcloudio/types": "^3.0.0",
+    "@dcloudio/uni-automator": "^3.0.0",
+    "@dcloudio/uni-cli-shared": "^3.0.0",
+    "@dcloudio/uni-stacktracey": "^3.0.0",
+    "@dcloudio/vite-plugin-uni": "^3.0.0",
+    "@vue/compiler-sfc": "^3.2.45",
+    "autoprefixer": "^10.4.14",
+    "postcss": "^8.4.21",
+    "tailwindcss": "^3.3.1",
+    "typescript": "^4.9.4",
+    "vite": "^4.1.4"
+  }
+}
