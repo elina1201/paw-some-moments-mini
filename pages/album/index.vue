@@ -1,4 +1,3 @@
-
 <template>
   <view class="album-page">
     <!-- 头部 -->
@@ -8,7 +7,7 @@
           <view class="back-button" @tap="navigateBack">
             <image src="/static/icons/arrow-left.png" mode="aspectFit"></image>
           </view>
-          <text class="header-title">小橘的相册</text>
+          <text class="header-title">球球的相册</text>
         </view>
         <view class="header-right">
           <view class="icon-button" @tap="toggleViewMode">
@@ -24,13 +23,8 @@
       <view class="tags-filter">
         <scroll-view scroll-x="true" class="tags-scroll">
           <view class="tags-container">
-            <view 
-              v-for="tag in tags" 
-              :key="tag" 
-              class="tag-badge"
-              :class="{ 'tag-active': activeFilter === tag }"
-              @tap="setActiveFilter(tag)"
-            >
+            <view v-for="tag in tags" :key="tag" class="tag-badge" :class="{ 'tag-active': activeFilter === tag }"
+              @tap="setActiveFilter(tag)">
               {{ tag }}
             </view>
           </view>
@@ -43,25 +37,13 @@
       <!-- 选项卡 -->
       <view class="tabs">
         <view class="tabs-list">
-          <view 
-            class="tab-item" 
-            :class="{ 'tab-active': activeTab === 'photos' }"
-            @tap="activeTab = 'photos'"
-          >
+          <view class="tab-item" :class="{ 'tab-active': activeTab === 'photos' }" @tap="activeTab = 'photos'">
             照片
           </view>
-          <view 
-            class="tab-item" 
-            :class="{ 'tab-active': activeTab === 'timeline' }"
-            @tap="activeTab = 'timeline'"
-          >
+          <view class="tab-item" :class="{ 'tab-active': activeTab === 'timeline' }" @tap="activeTab = 'timeline'">
             时间轴
           </view>
-          <view 
-            class="tab-item" 
-            :class="{ 'tab-active': activeTab === 'memories' }"
-            @tap="activeTab = 'memories'"
-          >
+          <view class="tab-item" :class="{ 'tab-active': activeTab === 'memories' }" @tap="activeTab = 'memories'">
             回忆
           </view>
         </view>
@@ -69,18 +51,9 @@
         <!-- 照片选项卡内容 -->
         <view v-if="activeTab === 'photos'" class="tab-content">
           <view :class="viewMode === 'grid' ? 'photos-grid' : 'photos-list'">
-            <view 
-              v-for="photo in filteredPhotos" 
-              :key="photo.id" 
-              class="photo-card"
-            >
+            <view v-for="photo in filteredPhotos" :key="photo.id" class="photo-card">
               <view class="photo-image-container">
-                <image 
-                  :src="photo.url" 
-                  :alt="photo.description" 
-                  mode="aspectFill" 
-                  class="photo-image"
-                ></image>
+                <image :src="photo.url" :alt="photo.description" mode="aspectFill" class="photo-image"></image>
                 <view class="photo-overlay">
                   <view class="photo-actions">
                     <view class="photo-likes">
@@ -92,7 +65,7 @@
                         <image src="/static/icons/share.png" mode="aspectFit"></image>
                       </view>
                       <view class="photo-button">
-                        <image src="/static/icons/download.png" mode="aspectFit"></image>
+                        <image src="/static/icons/camera.png" mode="aspectFit"></image>
                       </view>
                     </view>
                   </view>
@@ -121,16 +94,11 @@
               <text class="timeline-title">本月回顾</text>
             </view>
             <view class="timeline-photos">
-              <image 
-                v-for="photo in photos.slice(0, 4)" 
-                :key="photo.id" 
-                :src="photo.url" 
-                mode="aspectFill" 
-                class="timeline-photo"
-              ></image>
+              <image v-for="photo in photos.slice(0, 4)" :key="photo.id" :src="photo.url" mode="aspectFill"
+                class="timeline-photo"></image>
             </view>
             <view class="timeline-summary">
-              <text class="summary-title">1月小橘成长记录</text>
+              <text class="summary-title">1月球球成长记录</text>
               <text class="summary-text">共记录了 {{ photos.length }} 个美好瞬间</text>
             </view>
           </view>
@@ -189,15 +157,15 @@ const createMemories = () => {
 const photos = ref([
   {
     id: 1,
-    url: "/static/images/photo1.jpg",
+    url: "/static/images/shuijiao1.png",
     date: "2024-01-15",
     tags: ["睡觉", "可爱"],
     likes: 12,
-    description: "小橘今天睡得好香"
+    description: "球球今天睡得好香"
   },
   {
     id: 2,
-    url: "/static/images/photo2.jpg",
+    url: "/static/images/wanshua1.png",
     date: "2024-01-14",
     tags: ["玩耍", "活泼"],
     likes: 8,
@@ -205,7 +173,7 @@ const photos = ref([
   },
   {
     id: 3,
-    url: "/static/images/photo3.jpg",
+    url: "/static/images/xizao1.png",
     date: "2024-01-13",
     tags: ["洗澡", "干净"],
     likes: 15,
@@ -213,7 +181,7 @@ const photos = ref([
   },
   {
     id: 4,
-    url: "/static/images/photo4.jpg",
+    url: "/static/images/chifan1.png",
     date: "2024-01-12",
     tags: ["吃饭", "美食"],
     likes: 6,
@@ -221,7 +189,7 @@ const photos = ref([
   },
   {
     id: 5,
-    url: "/static/images/photo5.jpg",
+    url: "/static/images/pet-hero.jpg",
     date: "2024-01-11",
     tags: ["散步", "户外"],
     likes: 20,
@@ -229,7 +197,7 @@ const photos = ref([
   },
   {
     id: 6,
-    url: "/static/images/photo6.jpg",
+    url: "/static/images/header-pattern.png",
     date: "2024-01-10",
     tags: ["睡觉", "萌"],
     likes: 25,
@@ -614,3 +582,4 @@ const filteredPhotos = computed(() => {
   font-size: 28rpx;
   font-weight: 500;
 }
+</style>

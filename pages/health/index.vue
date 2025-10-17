@@ -26,7 +26,7 @@
               <image src="/static/icons/heart.png" mode="aspectFit"></image>
             </view>
             <view class="title-text">
-              <text class="title">小橘健康状态</text>
+              <text class="title">球球健康状态</text>
               <text class="subtitle">整体状况良好</text>
             </view>
           </view>
@@ -754,3 +754,4 @@ const scheduleCheckup = () => {
   background-color: #f3f4f6;
   color: #333;
 }
+</style>

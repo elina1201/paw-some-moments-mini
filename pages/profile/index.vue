@@ -164,9 +164,9 @@ import { ref, reactive } from 'vue';
 
 // 宠物信息
 const petInfo = reactive({
-  name: "小橘",
+  name: "球球",
   avatar: "/static/images/pet-avatar.jpg",
-  breed: "橘猫",
+  breed: "金毛寻回犬",
   gender: "公",
   birthday: "2022-03-15",
   weight: "4.2kg",
@@ -693,3 +693,4 @@ const showToast = (message) => {
   width: 32rpx;
   height: 32rpx;
 }
+</style>

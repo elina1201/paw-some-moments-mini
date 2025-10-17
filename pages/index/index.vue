@@ -1,25 +1,24 @@
-
 <template>
   <view class="index-page">
     <!-- 头部背景区域 -->
     <view class="header-bg gradient-bg">
       <image class="header-image" src="/static/images/header-pattern.png" mode="scaleToFill"></image>
     </view>
-    
+
     <!-- 标题区域 -->
     <view class="title-container">
       <text class="title">Paw-some Moments</text>
       <text class="subtitle">让每一刻都充满爱与陪伴</text>
     </view>
-    
+
     <!-- 主要内容区域 -->
     <view class="content-container">
       <!-- 宠物卡片 -->
       <pet-card :pet="pet" />
-      
+
       <!-- 快捷操作 -->
       <quick-actions />
-      
+
       <!-- 最近动态 -->
       <recent-activities :activities="recentActivities" />
     </view>
