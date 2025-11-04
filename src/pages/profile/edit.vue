@@ -1,11 +1,14 @@
-<template>
+﻿<template>
   <view class="edit-page">
     <!-- 头部 -->
     <view class="header">
+      <!-- 状态栏占位 -->
+      <view class="status-bar" :style="{ height: statusBarHeight + 'px' }"></view>
+      
       <view class="header-content">
-        <view class="back-button" @tap="navigateBack">
-          <image src="/static/icons/arrow-left.png" mode="aspectFit"></image>
-        </view>
+        <!-- <view class="back-button" @tap="navigateBack">
+          <image src="/static/images/placeholder.svg" mode="aspectFit"></image>
+        </view> -->
         <text class="header-title">编辑宠物信息</text>
         <view class="save-button" @tap="savePetInfo">
           <text>保存</text>
@@ -23,7 +26,7 @@
           </view>
           <view class="avatar-actions">
             <view class="action-button" @tap="chooseAvatar">
-              <image src="/static/icons/camera.png" mode="aspectFit"></image>
+              <image src="/static/images/placeholder.svg" mode="aspectFit"></image>
               <text>更换头像</text>
             </view>
           </view>
@@ -86,7 +89,7 @@
               <text :class="{ placeholder: !formData.birthday }">
                 {{ formData.birthday || '请选择生日' }}
               </text>
-              <image src="/static/icons/calendar.png" mode="aspectFit" class="picker-icon"></image>
+              <image src="/static/images/placeholder.svg" mode="aspectFit" class="picker-icon"></image>
             </view>
           </picker>
         </view>
@@ -103,7 +106,7 @@
               <text :class="{ placeholder: !formData.adoptDate }">
                 {{ formData.adoptDate || '请选择领养日' }}
               </text>
-              <image src="/static/icons/calendar.png" mode="aspectFit" class="picker-icon"></image>
+              <image src="/static/images/placeholder.svg" mode="aspectFit" class="picker-icon"></image>
             </view>
           </picker>
         </view>
@@ -151,6 +154,10 @@
 
 <script setup>
 import { ref, reactive, onMounted } from 'vue';
+import { getStatusBarHeight } from '@/utils/system';
+
+// 获取状态栏高度
+const statusBarHeight = ref(getStatusBarHeight());
 
 // 当前日期
 const currentDate = ref(new Date().toISOString().split('T')[0]);
@@ -158,7 +165,7 @@ const currentDate = ref(new Date().toISOString().split('T')[0]);
 // 表单数据
 const formData = reactive({
   name: '',
-  avatar: '/static/images/pet-avatar.jpg',
+  avatar: '/static/images/placeholder.svg',
   breed: '',
   gender: '公',
   birthday: '',
@@ -302,7 +309,7 @@ const navigateBack = () => {
   position: sticky;
   top: 0;
   z-index: 10;
-  background-color: #fff;
+  background-color: #fcf2dc;
   border-bottom: 1px solid #f0f0f0;
 }
 
@@ -340,10 +347,11 @@ const navigateBack = () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: #3C7EFF;
+  background: linear-gradient(135deg, #ff9a76 0%, #ff7979 100%);
   border-radius: 30rpx;
   color: #fff;
   font-size: 28rpx;
+  box-shadow: 0 4rpx 12rpx rgba(255, 154, 118, 0.3);
 }
 
 /* 内容容器 */
@@ -353,7 +361,7 @@ const navigateBack = () => {
 
 /* 头像编辑区域 */
 .avatar-section {
-  background-color: #fff;
+  background-color: #fcf2dc;
   border-radius: 16rpx;
   padding: 30rpx;
   margin-bottom: 20rpx;
@@ -410,7 +418,7 @@ const navigateBack = () => {
 
 /* 表单区域 */
 .form-section {
-  background-color: #fff;
+  background-color: #fcf2dc;
   border-radius: 16rpx;
   padding: 30rpx;
   margin-bottom: 20rpx;
@@ -468,9 +476,10 @@ const navigateBack = () => {
 }
 
 .gender-option.active {
-  background-color: #e6f0ff;
-  color: #3C7EFF;
-  border-color: #3C7EFF;
+  background: linear-gradient(135deg, #fff5ed 0%, #ffe8d6 100%);
+  color: #ff9a76;
+  border-color: #ff9a76;
+  box-shadow: 0 4rpx 12rpx rgba(255, 154, 118, 0.2);
 }
 
 /* 日期选择器 */
@@ -516,9 +525,10 @@ const navigateBack = () => {
 }
 
 .tag-item.selected {
-  background-color: #e6f0ff;
-  color: #3C7EFF;
-  border-color: #3C7EFF;
+  background: linear-gradient(135deg, #fff5ed 0%, #ffe8d6 100%);
+  color: #ff9a76;
+  border-color: #ff9a76;
+  box-shadow: 0 4rpx 12rpx rgba(255, 154, 118, 0.2);
 }
 
 .tags-hint {

@@ -5,14 +5,14 @@
     <view class="header">
       <view class="header-content">
         <view class="header-left">
-          <view class="back-button" @tap="navigateBack">
+          <!-- <view class="back-button" @tap="navigateBack">
             <image src="/static/icons/arrow-left.png" mode="aspectFit"></image>
-          </view>
+          </view> -->
           <text class="header-title">我的</text>
         </view>
-        <view class="settings-button" @tap="openSettings">
+        <!-- <view class="settings-button" @tap="openSettings">
           <image src="/static/icons/settings.png" mode="aspectFit"></image>
-        </view>
+        </view> -->
       </view>
     </view>
 
@@ -109,7 +109,7 @@
                 <text class="achievement-title">{{ achievement.title }}</text>
                 <text class="achievement-desc">{{ achievement.desc }}</text>
               </view>
-              <image src="/static/icons/star.png" mode="aspectFit" class="star-icon"></image>
+              <!-- <image src="/static/icons/star.png" mode="aspectFit" class="star-icon"></image> -->
             </view>
           </view>
         </view>
@@ -125,7 +125,7 @@
               <text class="subtitle-text">解锁更多精彩功能</text>
             </view>
           </view>
-          <image src="/static/icons/gift.png" mode="aspectFit" class="gift-icon"></image>
+          <!-- <image src="/static/icons/gift.png" mode="aspectFit" class="gift-icon"></image> -->
         </view>
         <view class="upgrade-button" @tap="upgradeMembership">
           立即升级

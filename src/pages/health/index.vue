@@ -1,18 +1,20 @@
-
-<template>
+﻿<template>
   <view class="health-page">
     <!-- 头部 -->
     <view class="header">
+      <!-- 状态栏占位 -->
+      <view class="status-bar" :style="{ height: statusBarHeight + 'px' }"></view>
+      
       <view class="header-content">
         <view class="header-left">
-          <view class="back-button" @tap="navigateBack">
-            <image src="/static/icons/pet-hero.png" mode="aspectFit"></image>
-          </view>
+          <!-- <view class="back-button" @tap="navigateBack">
+            <image src="/static/images/placeholder.svg" mode="aspectFit"></image>
+          </view> -->
           <text class="header-title">健康档案</text>
         </view>
-        <view class="add-button" @tap="showAddOptions">
-          <image src="/static/icons/plus.png" mode="aspectFit"></image>
-        </view>
+        <!-- <view class="add-button" @tap="showAddOptions">
+          <image src="/static/images/placeholder.svg" mode="aspectFit"></image>
+        </view> -->
       </view>
     </view>
 
@@ -23,7 +25,7 @@
         <view class="overview-header">
           <view class="overview-title">
             <view class="icon-circle">
-              <image src="/static/icons/heart.png" mode="aspectFit"></image>
+              <image src="/static/images/placeholder.svg" mode="aspectFit"></image>
             </view>
             <view class="title-text">
               <text class="title">球球健康状态</text>
@@ -51,27 +53,18 @@
       <!-- 标签页 -->
       <view class="tabs">
         <view class="tabs-header">
-          <view 
-            v-for="tab in tabs" 
-            :key="tab.value" 
-            class="tab-item" 
-            :class="{ 'active': activeTab === tab.value }"
-            @tap="activeTab = tab.value"
-          >
+          <view v-for="tab in tabs" :key="tab.value" class="tab-item" :class="{ 'active': activeTab === tab.value }"
+            @tap="activeTab = tab.value">
             {{ tab.label }}
           </view>
         </view>
 
         <!-- 疫苗标签内容 -->
         <view v-if="activeTab === 'vaccines'" class="tab-content">
-          <view 
-            v-for="record in vaccineRecords" 
-            :key="record.id" 
-            class="record-card"
-          >
+          <view v-for="record in vaccineRecords" :key="record.id" class="record-card">
             <view class="record-header">
               <view class="record-title">
-                <image src="/static/icons/syringe.png" mode="aspectFit"></image>
+                <image src="/static/images/placeholder.svg" mode="aspectFit"></image>
                 <text>{{ record.name }}</text>
               </view>
               <view class="record-badge" :class="getStatusClass(record.status)">
@@ -98,21 +91,17 @@
           <view class="record-card">
             <view class="card-header">
               <view class="card-title">
-                <image src="/static/icons/weight.png" mode="aspectFit"></image>
+                <image src="/static/images/placeholder.svg" mode="aspectFit"></image>
                 <text>体重变化趋势</text>
               </view>
             </view>
             <view class="card-content">
               <view class="chart-placeholder">
-                <image src="/static/icons/activity.png" mode="aspectFit"></image>
+                <image src="/static/images/placeholder.svg" mode="aspectFit"></image>
                 <text>体重图表</text>
               </view>
               <view class="weight-records">
-                <view 
-                  v-for="(record, index) in weightRecords" 
-                  :key="index" 
-                  class="weight-record-item"
-                >
+                <view v-for="(record, index) in weightRecords" :key="index" class="weight-record-item">
                   <text class="record-date">{{ record.date }}</text>
                   <text class="record-weight">{{ record.weight }} kg</text>
                 </view>
@@ -123,14 +112,10 @@
 
         <!-- 病历标签内容 -->
         <view v-if="activeTab === 'medical'" class="tab-content">
-          <view 
-            v-for="record in medicalRecords" 
-            :key="record.id" 
-            class="record-card"
-          >
+          <view v-for="record in medicalRecords" :key="record.id" class="record-card">
             <view class="record-header">
               <view class="record-title">
-                <image src="/static/icons/thermometer.png" mode="aspectFit"></image>
+                <image src="/static/images/placeholder.svg" mode="aspectFit"></image>
                 <view class="title-with-date">
                   <text class="title-text">{{ record.type }}</text>
                   <text class="date-text">{{ record.date }}</text>
@@ -160,7 +145,7 @@
         <view v-if="activeTab === 'reminders'" class="tab-content">
           <view class="reminder-card overdue-reminder">
             <view class="reminder-header">
-              <image src="/static/icons/alert-circle.png" mode="aspectFit"></image>
+              <image src="/static/images/placeholder.svg" mode="aspectFit"></image>
               <text class="reminder-title overdue">驱虫已过期</text>
             </view>
             <text class="reminder-desc">上次驱虫时间: 2023-11-20，建议尽快安排</text>
@@ -171,7 +156,7 @@
 
           <view class="reminder-card upcoming-reminder">
             <view class="reminder-header">
-              <image src="/static/icons/calendar.png" mode="aspectFit"></image>
+              <image src="/static/images/placeholder.svg" mode="aspectFit"></image>
               <text class="reminder-title">三联疫苗即将到期</text>
             </view>
             <text class="reminder-desc">下次接种时间: 2024-12-15，还有 11 个月</text>
@@ -182,7 +167,7 @@
 
           <view class="reminder-card normal-reminder">
             <view class="reminder-header">
-              <image src="/static/icons/pill.png" mode="aspectFit"></image>
+              <image src="/static/images/placeholder.svg" mode="aspectFit"></image>
               <text class="reminder-title">定期体检</text>
             </view>
             <text class="reminder-desc">建议每6个月进行一次常规体检</text>
@@ -198,6 +183,10 @@
 
 <script setup>
 import { ref } from 'vue';
+import { getStatusBarHeight } from '@/utils/system';
+
+// 获取状态栏高度
+const statusBarHeight = ref(getStatusBarHeight());
 
 // 标签页配置
 const tabs = [
@@ -338,7 +327,7 @@ const scheduleCheckup = () => {
   position: sticky;
   top: 0;
   z-index: 10;
-  background-color: rgba(255, 255, 255, 0.95);
+  background-color: rgba(252, 242, 220, 0.95);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(0, 0, 0, 0.05);
 }
@@ -396,11 +385,12 @@ const scheduleCheckup = () => {
 
 /* 健康概览卡片 */
 .health-overview-card {
-  background: linear-gradient(135deg, #f0f7ff 0%, #e6f0ff 100%);
-  border-radius: 16rpx;
-  padding: 30rpx;
+  background: linear-gradient(135deg, #fff5ed 0%, #ffe8d6 100%);
+  border-radius: 24rpx;
+  padding: 32rpx;
   margin-bottom: 30rpx;
-  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+  box-shadow: 0 8rpx 24rpx rgba(255, 154, 118, 0.15);
+  border: 1px solid rgba(255, 154, 118, 0.1);
 }
 
 .overview-header {
@@ -420,10 +410,11 @@ const scheduleCheckup = () => {
   width: 80rpx;
   height: 80rpx;
   border-radius: 50%;
-  background-color: rgba(60, 126, 255, 0.2);
+  background: linear-gradient(135deg, #ff9a76 0%, #ff7979 100%);
   display: flex;
   align-items: center;
   justify-content: center;
+  box-shadow: 0 4rpx 12rpx rgba(255, 154, 118, 0.3);
 }
 
 .icon-circle image {
@@ -451,9 +442,10 @@ const scheduleCheckup = () => {
   padding: 8rpx 24rpx;
   border-radius: 32rpx;
   font-size: 24rpx;
-  background-color: #e6f7ee;
-  color: #10b981;
-  font-weight: 500;
+  background: linear-gradient(135deg, #a8e6cf 0%, #7fcdbb 100%);
+  color: #2d6a4f;
+  font-weight: 600;
+  box-shadow: 0 4rpx 8rpx rgba(168, 230, 207, 0.3);
 }
 
 .overview-stats {
@@ -469,8 +461,11 @@ const scheduleCheckup = () => {
 
 .stat-value {
   font-size: 40rpx;
-  font-weight: 600;
-  color: #3C7EFF;
+  font-weight: 700;
+  background: linear-gradient(135deg, #ff9a76 0%, #ff7979 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
   margin-bottom: 4rpx;
 }
 
@@ -481,10 +476,11 @@ const scheduleCheckup = () => {
 
 /* 标签页样式 */
 .tabs {
-  background-color: #fff;
-  border-radius: 16rpx;
+  background-color: #ffffff;
+  border-radius: 24rpx;
   overflow: hidden;
-  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+  box-shadow: 0 8rpx 24rpx rgba(255, 154, 118, 0.12);
+  border: 1px solid rgba(255, 154, 118, 0.08);
 }
 
 .tabs-header {
@@ -502,8 +498,8 @@ const scheduleCheckup = () => {
 }
 
 .tab-item.active {
-  color: #3C7EFF;
-  font-weight: 500;
+  color: #ff9a76;
+  font-weight: 600;
 }
 
 .tab-item.active::after {
@@ -512,10 +508,11 @@ const scheduleCheckup = () => {
   bottom: 0;
   left: 50%;
   transform: translateX(-50%);
-  width: 40rpx;
-  height: 4rpx;
-  background-color: #3C7EFF;
-  border-radius: 2rpx;
+  width: 50rpx;
+  height: 5rpx;
+  background: linear-gradient(90deg, #ff9a76 0%, #ff7979 100%);
+  border-radius: 3rpx;
+  box-shadow: 0 2rpx 8rpx rgba(255, 154, 118, 0.4);
 }
 
 .tab-content {
@@ -524,12 +521,18 @@ const scheduleCheckup = () => {
 
 /* 记录卡片样式 */
 .record-card {
-  background-color: #fff;
-  border-radius: 12rpx;
+  background-color: #ffffff;
+  border-radius: 20rpx;
   padding: 24rpx;
   margin-bottom: 20rpx;
-  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.03);
-  border: 1px solid #f0f0f0;
+  box-shadow: 0 4rpx 16rpx rgba(255, 154, 118, 0.08);
+  border: 1px solid rgba(255, 154, 118, 0.1);
+  transition: all 0.3s;
+}
+
+.record-card:active {
+  transform: translateY(-2rpx);
+  box-shadow: 0 8rpx 24rpx rgba(255, 154, 118, 0.15);
 }
 
 .record-header {
@@ -573,18 +576,21 @@ const scheduleCheckup = () => {
 }
 
 .badge-completed {
-  background-color: #e6f7ee;
-  color: #10b981;
+  background: linear-gradient(135deg, #a8e6cf 0%, #7fcdbb 100%);
+  color: #2d6a4f;
+  font-weight: 600;
 }
 
 .badge-due-soon {
-  background-color: #fef3c7;
-  color: #f59e0b;
+  background: linear-gradient(135deg, #ffd89b 0%, #ffb347 100%);
+  color: #8b5a00;
+  font-weight: 600;
 }
 
 .badge-overdue {
-  background-color: #fee2e2;
-  color: #ef4444;
+  background: linear-gradient(135deg, #ffb3ba 0%, #ff8a95 100%);
+  color: #8b0000;
+  font-weight: 600;
 }
 
 .badge-normal {
@@ -684,23 +690,27 @@ const scheduleCheckup = () => {
 
 /* 提醒卡片样式 */
 .reminder-card {
-  background-color: #fff;
-  border-radius: 12rpx;
+  background-color: #ffffff;
+  border-radius: 20rpx;
   padding: 24rpx;
   margin-bottom: 20rpx;
-  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.03);
+  box-shadow: 0 4rpx 16rpx rgba(255, 154, 118, 0.08);
+  border: 1px solid rgba(255, 154, 118, 0.1);
 }
 
 .overdue-reminder {
-  border-left: 4rpx solid #ef4444;
+  border-left: 5rpx solid #ff7979;
+  background: linear-gradient(90deg, rgba(255, 121, 121, 0.05) 0%, #ffffff 100%);
 }
 
 .upcoming-reminder {
-  border-left: 4rpx solid #f59e0b;
+  border-left: 5rpx solid #ffb347;
+  background: linear-gradient(90deg, rgba(255, 179, 71, 0.05) 0%, #ffffff 100%);
 }
 
 .normal-reminder {
-  border-left: 4rpx solid #3C7EFF;
+  border-left: 5rpx solid #7fcdbb;
+  background: linear-gradient(90deg, rgba(127, 205, 187, 0.05) 0%, #ffffff 100%);
 }
 
 .reminder-header {
@@ -741,13 +751,15 @@ const scheduleCheckup = () => {
 }
 
 .overdue-button {
-  background-color: #ef4444;
+  background: linear-gradient(135deg, #ff7979 0%, #ff6b6b 100%);
   color: #fff;
+  box-shadow: 0 4rpx 12rpx rgba(255, 121, 121, 0.3);
 }
 
 .primary-button {
-  background-color: #3C7EFF;
+  background: linear-gradient(135deg, #ff9a76 0%, #ff7979 100%);
   color: #fff;
+  box-shadow: 0 4rpx 12rpx rgba(255, 154, 118, 0.3);
 }
 
 .secondary-button {

@@ -4,9 +4,9 @@
     <view class="header">
       <view class="header-content">
         <view class="header-left">
-          <view class="back-button" @tap="navigateBack">
+          <!-- <view class="back-button" @tap="navigateBack">
             <image src="/static/icons/arrow-left.png" mode="aspectFit"></image>
-          </view>
+          </view> -->
           <text class="header-title">球球的相册</text>
         </view>
         <view class="header-right">

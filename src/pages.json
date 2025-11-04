@@ -8,34 +8,6 @@
       }
     },
     {
-      "path": "pages/index/activities",
-      "style": {
-        "navigationBarTitleText": "全部动态",
-        "navigationStyle": "default"
-      }
-    },
-    {
-      "path": "pages/index/feeding",
-      "style": {
-        "navigationBarTitleText": "喂食记录",
-        "navigationStyle": "default"
-      }
-    },
-    {
-      "path": "pages/index/walking",
-      "style": {
-        "navigationBarTitleText": "散步记录",
-        "navigationStyle": "default"
-      }
-    },
-    {
-      "path": "pages/index/more",
-      "style": {
-        "navigationBarTitleText": "更多功能",
-        "navigationStyle": "default"
-      }
-    },
-    {
       "path": "pages/album/index",
       "style": {
         "navigationBarTitleText": "相册",
@@ -55,15 +27,63 @@
         "navigationBarTitleText": "我的",
         "navigationStyle": "custom"
       }
-    },
-    {
-      "path": "pages/profile/edit",
-      "style": {
-        "navigationBarTitleText": "编辑宠物信息",
-        "navigationStyle": "custom"
-      }
     }
   ],
+  "subPackages": [
+    {
+      "root": "packageA",
+      "name": "records",
+      "pages": [
+        {
+          "path": "pages/activities",
+          "style": {
+            "navigationBarTitleText": "全部动态",
+            "navigationStyle": "default"
+          }
+        },
+        {
+          "path": "pages/feeding",
+          "style": {
+            "navigationBarTitleText": "喂食记录",
+            "navigationStyle": "default"
+          }
+        },
+        {
+          "path": "pages/walking",
+          "style": {
+            "navigationBarTitleText": "散步记录",
+            "navigationStyle": "default"
+          }
+        },
+        {
+          "path": "pages/more",
+          "style": {
+            "navigationBarTitleText": "更多功能",
+            "navigationStyle": "default"
+          }
+        }
+      ]
+    },
+    {
+      "root": "packageD",
+      "name": "profile",
+      "pages": [
+        {
+          "path": "pages/edit",
+          "style": {
+            "navigationBarTitleText": "编辑宠物信息",
+            "navigationStyle": "custom"
+          }
+        }
+      ]
+    }
+  ],
+  "preloadRule": {
+    "pages/index/index": {
+      "network": "all",
+      "packages": ["records"]
+    }
+  },
   "globalStyle": {
     "navigationBarTextStyle": "black",
     "navigationBarTitleText": "Paw-some Moments",

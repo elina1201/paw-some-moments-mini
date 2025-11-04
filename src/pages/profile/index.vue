@@ -2,16 +2,19 @@
   <view class="profile-page">
     <!-- 头部 -->
     <view class="header">
+      <!-- 状态栏占位 -->
+      <view class="status-bar" :style="{ height: statusBarHeight + 'px' }"></view>
+      
       <view class="header-content">
         <view class="header-left">
-          <view class="back-button" @tap="navigateBack">
-            <image src="/static/icons/pet-hero.png" mode="aspectFit"></image>
-          </view>
+          <!-- <view class="back-button" @tap="navigateBack">
+            <image src="/static/images/pet-avatar.jpg" mode="aspectFit"></image>
+          </view> -->
           <text class="header-title">我的</text>
         </view>
-        <view class="settings-button" @tap="openSettings">
-          <image src="/static/icons/settings.png" mode="aspectFit"></image>
-        </view>
+        <!-- <view class="settings-button" @tap="openSettings">
+          <image src="/static/images/pet-avatar.jpg" mode="aspectFit"></image>
+        </view> -->
       </view>
     </view>
 
@@ -24,14 +27,14 @@
               <image :src="petInfo.avatar" :alt="petInfo.name" mode="aspectFill"></image>
             </view>
             <view class="camera-button" @tap="changePetAvatar">
-              <image src="/static/icons/camera.png" mode="aspectFit"></image>
+              <image src="/static/images/pet-avatar.jpg" mode="aspectFit"></image>
             </view>
           </view>
           <view class="pet-basic-info">
             <view class="pet-name-row">
               <text class="pet-name">{{ petInfo.name }}</text>
               <view class="gender-badge">{{ petInfo.gender === "公" ? "♂" : "♀" }}</view>
-              <image src="/static/icons/crown.png" mode="aspectFit" class="crown-icon"></image>
+              <image src="/static/images/pet-avatar.jpg" mode="aspectFit" class="crown-icon"></image>
             </view>
             <text class="pet-breed">{{ petInfo.breed }}</text>
             <view class="personality-tags">
@@ -100,7 +103,7 @@
                 <text class="achievement-title">{{ achievement.title }}</text>
                 <text class="achievement-desc">{{ achievement.desc }}</text>
               </view>
-              <image src="/static/icons/star.png" mode="aspectFit" class="star-icon"></image>
+              <!-- <image src="/static/images/pet-avatar.jpg" mode="aspectFit" class="star-icon"></image> -->
             </view>
           </view>
         </view>
@@ -110,13 +113,13 @@
       <view class="membership-card">
         <view class="membership-header">
           <view class="membership-title-container">
-            <image src="/static/icons/crown.png" mode="aspectFit" class="membership-icon"></image>
+            <image src="/static/icons/huiyuan.png" mode="aspectFit" class="membership-icon"></image>
             <view class="membership-title">
               <text class="title-text">升级为高级会员</text>
               <text class="subtitle-text">解锁更多精彩功能</text>
             </view>
           </view>
-          <image src="/static/icons/gift.png" mode="aspectFit" class="gift-icon"></image>
+          <!-- <image src="/static/images/pet-avatar.jpg" mode="aspectFit" class="gift-icon"></image> -->
         </view>
         <view class="upgrade-button" @tap="upgradeMembership">
           立即升级
@@ -137,7 +140,7 @@
               <text class="menu-title">{{ item.title }}</text>
               <text class="menu-subtitle">{{ item.subtitle }}</text>
             </view>
-            <image src="/static/icons/chevron-right.png" mode="aspectFit" class="chevron-icon"></image>
+            <image src="/static/icons/bianji.png" mode="aspectFit" class="chevron-icon"></image>
           </view>
         </view>
       </view>
@@ -148,6 +151,10 @@
 <script setup>
 import { ref, reactive } from 'vue';
 import { onShow } from '@dcloudio/uni-app';
+import { getStatusBarHeight } from '@/utils/system';
+
+// 获取状态栏高度
+const statusBarHeight = ref(getStatusBarHeight());
 
 // 宠物信息
 const petInfo = reactive({
@@ -240,14 +247,12 @@ const calculateAge = (birthday) => {
 
 // 获取成就图标
 const getAchievementIcon = (index) => {
-  const icons = ["book", "camera", "heart"];
-  return `/static/icons/${icons[index]}.png`;
+  return `/static/images/pet-avatar.jpg`;
 };
 
 // 获取菜单图标
 const getMenuIcon = (index) => {
-  const icons = ["edit", "calendar", "bell", "palette", "shield", "share"];
-  return `/static/icons/${icons[index]}.png`;
+  return `/static/images/pet-avatar.jpg`;
 };
 
 // 导航方法
@@ -306,7 +311,7 @@ const showToast = (message) => {
   position: sticky;
   top: 0;
   z-index: 10;
-  background-color: rgba(255, 255, 255, 0.95);
+  background-color: rgba(252, 242, 220, 0.95);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(0, 0, 0, 0.05);
 }
@@ -364,11 +369,12 @@ const showToast = (message) => {
 
 /* 宠物信息卡片 */
 .pet-info-card {
-  background: linear-gradient(135deg, #f0f7ff 0%, #e6f0ff 100%);
-  border-radius: 16rpx;
-  padding: 30rpx;
+  background: linear-gradient(135deg, #fff5ed 0%, #ffe8d6 100%);
+  border-radius: 28rpx;
+  padding: 32rpx;
   margin-bottom: 30rpx;
-  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+  box-shadow: 0 12rpx 32rpx rgba(255, 154, 118, 0.2);
+  border: 1px solid rgba(255, 154, 118, 0.15);
 }
 
 .pet-header {
@@ -385,9 +391,9 @@ const showToast = (message) => {
   width: 160rpx;
   height: 160rpx;
   border-radius: 50%;
-  border: 8rpx solid #fff;
+  border: 6rpx solid #fff;
   overflow: hidden;
-  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+  box-shadow: 0 8rpx 24rpx rgba(255, 154, 118, 0.3);
 }
 
 .avatar image {
@@ -402,11 +408,11 @@ const showToast = (message) => {
   width: 56rpx;
   height: 56rpx;
   border-radius: 50%;
-  background-color: #3C7EFF;
+  background: linear-gradient(135deg, #ff9a76 0%, #ff7979 100%);
   display: flex;
   align-items: center;
   justify-content: center;
-  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.2);
+  box-shadow: 0 4rpx 12rpx rgba(255, 154, 118, 0.4);
 }
 
 .camera-button image {
@@ -495,11 +501,12 @@ const showToast = (message) => {
 
 /* 卡片通用样式 */
 .card {
-  background-color: #fff;
-  border-radius: 16rpx;
-  padding: 24rpx;
+  background-color: #ffffff;
+  border-radius: 24rpx;
+  padding: 28rpx;
   margin-bottom: 30rpx;
-  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+  box-shadow: 0 8rpx 24rpx rgba(255, 154, 118, 0.12);
+  border: 1px solid rgba(255, 154, 118, 0.08);
 }
 
 .card-header {
@@ -528,18 +535,21 @@ const showToast = (message) => {
 
 .stat-value {
   font-size: 36rpx;
-  font-weight: 600;
-  color: #333;
+  font-weight: 700;
+  color: #4a4a4a;
   margin-bottom: 4rpx;
 }
 
 .stat-label {
   font-size: 24rpx;
-  color: #666;
+  color: #999;
 }
 
 .primary-color {
-  color: #3C7EFF;
+  background: linear-gradient(135deg, #ff9a76 0%, #ff7979 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
 }
 
 /* 成就列表样式 */
@@ -561,11 +571,12 @@ const showToast = (message) => {
   width: 64rpx;
   height: 64rpx;
   border-radius: 50%;
-  background-color: #e6f0ff;
+  background: linear-gradient(135deg, #fff5ed 0%, #ffe8d6 100%);
   display: flex;
   align-items: center;
   justify-content: center;
   margin-right: 16rpx;
+  box-shadow: 0 4rpx 12rpx rgba(255, 154, 118, 0.2);
 }
 
 .achievement-icon image {
@@ -597,11 +608,11 @@ const showToast = (message) => {
 
 /* 会员卡片样式 */
 .membership-card {
-  background: linear-gradient(135deg, #3C7EFF 0%, #6AA4FF 100%);
-  border-radius: 16rpx;
-  padding: 30rpx;
+  background: linear-gradient(135deg, #ff9a76 0%, #ff7979 100%);
+  border-radius: 24rpx;
+  padding: 32rpx;
   margin-bottom: 30rpx;
-  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.1);
+  box-shadow: 0 12rpx 32rpx rgba(255, 154, 118, 0.35);
   color: #fff;
 }
 
@@ -674,12 +685,13 @@ const showToast = (message) => {
 .menu-icon {
   width: 64rpx;
   height: 64rpx;
-  border-radius: 16rpx;
-  background-color: #f3f4f6;
+  border-radius: 18rpx;
+  background: linear-gradient(135deg, #fff5ed 0%, #ffe8d6 100%);
   display: flex;
   align-items: center;
   justify-content: center;
   margin-right: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(255, 154, 118, 0.15);
 }
 
 .menu-icon image {

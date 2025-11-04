@@ -1,4 +1,4 @@
-
+﻿
 <template>
   <view class="pet-card card">
     <view class="pet-card-header">
@@ -19,7 +19,7 @@
     <view class="pet-card-body">
       <view class="pet-stat">
         <view class="stat-icon">
-          <image src="/static/icons/calendar.png" mode="aspectFit"></image>
+          <image src="/static/images/placeholder.svg" mode="aspectFit"></image>
         </view>
         <view class="stat-info">
           <text class="stat-label">年龄</text>
@@ -29,7 +29,7 @@
       
       <view class="pet-stat">
         <view class="stat-icon">
-          <image src="/static/icons/weight.png" mode="aspectFit"></image>
+          <image src="/static/images/placeholder.svg" mode="aspectFit"></image>
         </view>
         <view class="stat-info">
           <text class="stat-label">体重</text>
@@ -39,7 +39,7 @@
       
       <view class="pet-stat">
         <view class="stat-icon">
-          <image src="/static/icons/heart.png" mode="aspectFit"></image>
+          <image src="/static/images/placeholder.svg" mode="aspectFit"></image>
         </view>
         <view class="stat-info">
           <text class="stat-label">健康</text>

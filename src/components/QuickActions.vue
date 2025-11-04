@@ -1,4 +1,4 @@
-
+﻿
 <template>
   <view class="quick-actions">
     <text class="section-title">快捷操作</text>
@@ -7,44 +7,44 @@
     <view class="main-action card" @tap="navigateTo('/pages/health/index', true)">
       <view class="main-action-content">
         <view class="main-action-icon">
-          <image src="/static/icons/stethoscope.png" mode="aspectFit"></image>
+          <image src="/static/images/placeholder.svg" mode="aspectFit"></image>
         </view>
         <view class="main-action-text">
           <text class="main-action-title">健康检查</text>
           <text class="main-action-desc">记录球球的健康状况</text>
         </view>
       </view>
-      <view class="main-action-arrow">
-        <image src="/static/icons/chevron-right.png" mode="aspectFit"></image>
-      </view>
+      <!-- <view class="main-action-arrow">
+        <image src="/static/images/placeholder.svg" mode="aspectFit"></image>
+      </view> -->
     </view>
     
     <!-- 次要操作卡片 -->
     <view class="minor-actions">
-      <view class="minor-action card" @tap="navigateTo('/pages/index/feeding')">
+      <view class="minor-action card" @tap="navigateTo('/packageA/pages/feeding')">
         <view class="minor-action-icon">
-          <image src="/static/icons/bowl-food.png" mode="aspectFit"></image>
+          <image src="/static/images/placeholder.svg" mode="aspectFit"></image>
         </view>
         <text class="minor-action-text">喂食记录</text>
       </view>
       
-      <view class="minor-action card" @tap="navigateTo('/pages/index/walking')">
+      <view class="minor-action card" @tap="navigateTo('/packageA/pages/walking')">
         <view class="minor-action-icon">
-          <image src="/static/icons/footprints.png" mode="aspectFit"></image>
+          <image src="/static/images/placeholder.svg" mode="aspectFit"></image>
         </view>
         <text class="minor-action-text">散步记录</text>
       </view>
       
       <view class="minor-action card" @tap="navigateTo('/pages/album/index', true)">
         <view class="minor-action-icon">
-          <image src="/static/icons/camera.png" mode="aspectFit"></image>
+          <image src="/static/images/placeholder.svg" mode="aspectFit"></image>
         </view>
         <text class="minor-action-text">拍照记录</text>
       </view>
       
-      <view class="minor-action card" @tap="navigateTo('/pages/index/more')">
+      <view class="minor-action card" @tap="navigateTo('/packageA/pages/more')">
         <view class="minor-action-icon">
-          <image src="/static/icons/more.png" mode="aspectFit"></image>
+          <image src="/static/images/placeholder.svg" mode="aspectFit"></image>
         </view>
         <text class="minor-action-text">更多</text>
       </view>
@@ -102,12 +102,13 @@ const navigateTo = (url, isTabBar = false) => {
 .main-action-icon {
   width: 80rpx;
   height: 80rpx;
-  border-radius: 16rpx;
-  background-color: #e6f0ff;
+  border-radius: 20rpx;
+  background: linear-gradient(135deg, #fff5ed 0%, #ffe8d6 100%);
   display: flex;
   justify-content: center;
   align-items: center;
   margin-right: 20rpx;
+  box-shadow: 0 4rpx 12rpx rgba(255, 154, 118, 0.2);
 }
 
 .main-action-icon image {
@@ -155,12 +156,13 @@ const navigateTo = (url, isTabBar = false) => {
 .minor-action-icon {
   width: 64rpx;
   height: 64rpx;
-  border-radius: 16rpx;
-  background-color: #e6f0ff;
+  border-radius: 18rpx;
+  background: linear-gradient(135deg, #fff5ed 0%, #ffe8d6 100%);
   display: flex;
   justify-content: center;
   align-items: center;
   margin-bottom: 12rpx;
+  box-shadow: 0 4rpx 12rpx rgba(255, 154, 118, 0.2);
 }
 
 .minor-action-icon image {

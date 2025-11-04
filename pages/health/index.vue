@@ -5,14 +5,14 @@
     <view class="header">
       <view class="header-content">
         <view class="header-left">
-          <view class="back-button" @tap="navigateBack">
+          <!-- <view class="back-button" @tap="navigateBack">
             <image src="/static/icons/arrow-left.png" mode="aspectFit"></image>
-          </view>
+          </view> -->
           <text class="header-title">健康档案</text>
         </view>
-        <view class="add-button" @tap="showAddOptions">
+        <!-- <view class="add-button" @tap="showAddOptions">
           <image src="/static/icons/plus.png" mode="aspectFit"></image>
-        </view>
+        </view> -->
       </view>
     </view>
 

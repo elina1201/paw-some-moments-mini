@@ -1,19 +1,14 @@
-
 <template>
   <view class="recent-activities">
     <text class="section-title">最近动态</text>
-    
+
     <view class="activities-list card">
-      <view 
-        v-for="activity in activities" 
-        :key="activity.id" 
-        class="activity-item"
-        :class="{ 'no-border': activity.id === activities.length }"
-      >
+      <view v-for="activity in activities" :key="activity.id" class="activity-item"
+        :class="{ 'no-border': activity.id === activities.length }">
         <view class="activity-icon" :class="getIconClass(activity.type)">
           <image :src="getIconSrc(activity.icon)" mode="aspectFit"></image>
         </view>
-        
+
         <view class="activity-content">
           <view class="activity-header">
             <text class="activity-title">{{ activity.title }}</text>
@@ -22,7 +17,7 @@
           <text class="activity-description">{{ activity.description }}</text>
         </view>
       </view>
-      
+
       <view class="view-all-btn" @tap="viewAllActivities">
         <text>查看全部</text>
         <image src="/static/icons/chevron-right.png" mode="aspectFit"></image>
@@ -58,13 +53,13 @@ const getIconClass = (type) => {
 
 // 根据图标名称获取图标路径
 const getIconSrc = (icon) => {
-  return `/static/icons/${icon}.png`;
+  return `/static/images/placeholder.svg`;
 };
 
 // 查看全部活动
 const viewAllActivities = () => {
   uni.navigateTo({
-    url: '/pages/index/activities'
+    url: '/packageA/pages/activities'
   });
 };
 </script>
@@ -99,7 +94,7 @@ const viewAllActivities = () => {
 .activity-icon {
   width: 64rpx;
   height: 64rpx;
-  border-radius: 16rpx;
+  border-radius: 18rpx;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -113,23 +108,28 @@ const viewAllActivities = () => {
 }
 
 .icon-walk {
-  background-color: #e6f7ee;
+  background: linear-gradient(135deg, #a8e6cf 0%, #7fcdbb 100%);
+  box-shadow: 0 4rpx 12rpx rgba(168, 230, 207, 0.3);
 }
 
 .icon-food {
-  background-color: #fef3c7;
+  background: linear-gradient(135deg, #ffd89b 0%, #ffb347 100%);
+  box-shadow: 0 4rpx 12rpx rgba(255, 216, 155, 0.3);
 }
 
 .icon-health {
-  background-color: #e6f0ff;
+  background: linear-gradient(135deg, #ff9a76 0%, #ff7979 100%);
+  box-shadow: 0 4rpx 12rpx rgba(255, 154, 118, 0.3);
 }
 
 .icon-play {
-  background-color: #f3e8ff;
+  background: linear-gradient(135deg, #dda0dd 0%, #c8a2c8 100%);
+  box-shadow: 0 4rpx 12rpx rgba(221, 160, 221, 0.3);
 }
 
 .icon-default {
-  background-color: #f3f4f6;
+  background: linear-gradient(135deg, #fff5ed 0%, #ffe8d6 100%);
+  box-shadow: 0 4rpx 12rpx rgba(255, 154, 118, 0.15);
 }
 
 .activity-content {

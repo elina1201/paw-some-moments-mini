@@ -1,22 +1,17 @@
-
+﻿
 <template>
   <view class="album-page">
     <!-- 头部 -->
     <view class="header">
+      <!-- 状态栏占位 -->
+      <view class="status-bar" :style="{ height: statusBarHeight + 'px' }"></view>
+      
       <view class="header-content">
         <view class="header-left">
-          <view class="back-button" @tap="navigateBack">
-            <image src="/static/icons/pet-hero.png" mode="aspectFit"></image>
-          </view>
+          <!-- <view class="back-button" @tap="navigateBack">
+            <image src="/static/images/placeholder.svg" mode="aspectFit"></image>
+          </view> -->
           <text class="header-title">球球的相册</text>
-        </view>
-        <view class="header-right">
-          <view class="icon-button" @tap="takePhoto">
-            <image src="/static/icons/camera.png" mode="aspectFit"></image>
-          </view>
-          <view class="icon-button" @tap="toggleViewMode">
-            <image src="/static/icons/grid.png" mode="aspectFit"></image>
-          </view>
         </view>
       </view>
 
@@ -84,15 +79,15 @@
                 <view class="photo-overlay">
                   <view class="photo-actions">
                     <view class="photo-likes">
-                      <image src="/static/icons/heart.png" mode="aspectFit"></image>
+                      <image src="/static/images/placeholder.svg" mode="aspectFit"></image>
                       <text>{{ photo.likes }}</text>
                     </view>
                     <view class="photo-buttons">
                       <view class="photo-button">
-                        <image src="/static/icons/share.png" mode="aspectFit"></image>
+                        <image src="/static/images/placeholder.svg" mode="aspectFit"></image>
                       </view>
                       <view class="photo-button">
-                        <image src="/static/icons/camera.png" mode="aspectFit"></image>
+                        <image src="/static/images/placeholder.svg" mode="aspectFit"></image>
                       </view>
                     </view>
                   </view>
@@ -117,7 +112,7 @@
         <view v-if="activeTab === 'timeline'" class="tab-content">
           <view class="timeline-card">
             <view class="timeline-header">
-              <image src="/static/icons/calendar.png" mode="aspectFit"></image>
+              <image src="/static/images/placeholder.svg" mode="aspectFit"></image>
               <text class="timeline-title">本月回顾</text>
             </view>
             <view class="timeline-photos">
@@ -140,7 +135,7 @@
         <view v-if="activeTab === 'memories'" class="tab-content">
           <view class="memories-card">
             <view class="memories-icon">
-              <image src="/static/icons/heart.png" mode="aspectFit"></image>
+              <image src="/static/images/placeholder.svg" mode="aspectFit"></image>
             </view>
             <text class="memories-title">美好回忆制作中</text>
             <text class="memories-desc">我们正在为你制作专属的成长视频和纪念相册</text>
@@ -156,6 +151,10 @@
 
 <script setup>
 import { ref, computed } from 'vue';
+import { getStatusBarHeight } from '@/utils/system';
+
+// 获取状态栏高度
+const statusBarHeight = ref(getStatusBarHeight());
 
 // 状态
 const activeFilter = ref('全部');
@@ -225,51 +224,67 @@ const createMemories = () => {
 const photos = ref([
   {
     id: 1,
-    url: "/static/images/pet-avatar.jpg",
-    date: "2024-01-15",
-    tags: ["睡觉", "可爱"],
-    likes: 12,
-    description: "球球今天睡得好香"
+    url: "/static/images/wanshua1.png",
+    date: "2024-01-20",
+    tags: ["玩耍", "活泼"],
+    likes: 28,
+    description: "球球和小伙伴一起玩耍，开心极了"
   },
   {
     id: 2,
-    url: "/static/image/pet-hero.jpg",
-    date: "2024-01-14",
-    tags: ["玩耍", "活泼"],
-    likes: 8,
-    description: "和新玩具玩得很开心"
+    url: "/static/images/wanshua2.png",
+    date: "2024-01-19",
+    tags: ["玩耍", "户外"],
+    likes: 32,
+    description: "在草地上奔跑的快乐时光"
   },
   {
     id: 3,
-    url: "/static/images/header-pattern.png",
-    date: "2024-01-13",
-    tags: ["洗澡", "干净"],
-    likes: 15,
-    description: "洗澡后毛茸茸的"
+    url: "/static/images/wanshua3.png",
+    date: "2024-01-18",
+    tags: ["玩耍", "可爱"],
+    likes: 25,
+    description: "玩具是我最好的朋友"
   },
   {
     id: 4,
-    url: "/static/images/pet-avatar.jpg",
-    date: "2024-01-12",
-    tags: ["吃饭", "美食"],
-    likes: 6,
-    description: "今天的小鱼干真香"
+    url: "/static/images/xizao1.png",
+    date: "2024-01-17",
+    tags: ["洗澡", "干净"],
+    likes: 22,
+    description: "洗澡后香喷喷的球球"
   },
   {
     id: 5,
-    url: "/static/image/pet-hero.jpg",
-    date: "2024-01-11",
-    tags: ["散步", "户外"],
-    likes: 20,
-    description: "公园里的阳光很温暖"
+    url: "/static/images/chifan1.png",
+    date: "2024-01-16",
+    tags: ["吃饭", "美食"],
+    likes: 30,
+    description: "今天的狗粮特别好吃"
   },
   {
     id: 6,
-    url: "/static/images/header-pattern.png",
-    date: "2024-01-10",
+    url: "/static/images/shuijiao1.png",
+    date: "2024-01-15",
+    tags: ["睡觉", "可爱"],
+    likes: 35,
+    description: "球球今天睡得好香甜"
+  },
+  {
+    id: 7,
+    url: "/static/images/shuijiao2.png",
+    date: "2024-01-14",
     tags: ["睡觉", "萌"],
-    likes: 25,
-    description: "窝在毯子里的小天使"
+    likes: 38,
+    description: "窝在毯子里做美梦"
+  },
+  {
+    id: 8,
+    url: "/static/images/placeholder.svg",
+    date: "2024-01-13",
+    tags: ["散步", "户外"],
+    likes: 20,
+    description: "公园里的阳光很温暖"
   }
 ]);
 
@@ -298,7 +313,7 @@ const filteredPhotos = computed(() => {
   position: sticky;
   top: 0;
   z-index: 10;
-  background-color: rgba(255, 255, 255, 0.95);
+  background-color: rgba(252, 242, 220, 0.95);
   backdrop-filter: blur(10px);
   border-bottom: 1px solid rgba(0, 0, 0, 0.05);
 }
@@ -381,8 +396,9 @@ const filteredPhotos = computed(() => {
 }
 
 .tag-active {
-  background-color: #3C7EFF;
+  background: linear-gradient(135deg, #ff9a76 0%, #ff7979 100%);
   color: #fff;
+  box-shadow: 0 4rpx 12rpx rgba(255, 154, 118, 0.3);
 }
 
 /* 相册内容样式 */
@@ -407,11 +423,11 @@ const filteredPhotos = computed(() => {
 }
 
 .tab-active {
-  background-color: #fff;
-  color: #333;
-  font-weight: 500;
-  border-radius: 8rpx;
-  box-shadow: 0 2rpx 8rpx rgba(0, 0, 0, 0.05);
+  background: linear-gradient(135deg, #fff5ed 0%, #ffe8d6 100%);
+  color: #ff9a76;
+  font-weight: 600;
+  border-radius: 12rpx;
+  box-shadow: 0 4rpx 12rpx rgba(255, 154, 118, 0.2);
 }
 
 /* 照片网格样式 */
@@ -430,10 +446,17 @@ const filteredPhotos = computed(() => {
 
 /* 照片卡片样式 */
 .photo-card {
-  background-color: #fff;
-  border-radius: 16rpx;
+  background-color: #ffffff;
+  border-radius: 20rpx;
   overflow: hidden;
-  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+  box-shadow: 0 8rpx 24rpx rgba(255, 154, 118, 0.12);
+  border: 1px solid rgba(255, 154, 118, 0.08);
+  transition: all 0.3s;
+}
+
+.photo-card:active {
+  transform: translateY(-4rpx);
+  box-shadow: 0 12rpx 32rpx rgba(255, 154, 118, 0.2);
 }
 
 .photo-image-container {
@@ -543,11 +566,12 @@ const filteredPhotos = computed(() => {
 
 /* 时间轴样式 */
 .timeline-card {
-  background-color: #fff;
-  border-radius: 16rpx;
-  padding: 24rpx;
+  background-color: #ffffff;
+  border-radius: 24rpx;
+  padding: 28rpx;
   margin-bottom: 20rpx;
-  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+  box-shadow: 0 8rpx 24rpx rgba(255, 154, 118, 0.12);
+  border: 1px solid rgba(255, 154, 118, 0.08);
 }
 
 .timeline-header {
@@ -602,11 +626,12 @@ const filteredPhotos = computed(() => {
 
 /* 回忆样式 */
 .memories-card {
-  background-color: #fff;
-  border-radius: 16rpx;
-  padding: 40rpx;
+  background-color: #ffffff;
+  border-radius: 28rpx;
+  padding: 48rpx;
   margin-bottom: 20rpx;
-  box-shadow: 0 4rpx 12rpx rgba(0, 0, 0, 0.05);
+  box-shadow: 0 12rpx 32rpx rgba(255, 154, 118, 0.15);
+  border: 1px solid rgba(255, 154, 118, 0.08);
   display: flex;
   flex-direction: column;
   align-items: center;
@@ -617,11 +642,12 @@ const filteredPhotos = computed(() => {
   width: 120rpx;
   height: 120rpx;
   border-radius: 50%;
-  background-color: #e6f0ff;
+  background: linear-gradient(135deg, #fff5ed 0%, #ffe8d6 100%);
   display: flex;
   align-items: center;
   justify-content: center;
   margin-bottom: 24rpx;
+  box-shadow: 0 8rpx 24rpx rgba(255, 154, 118, 0.25);
 }
 
 .memories-icon image {
@@ -643,11 +669,12 @@ const filteredPhotos = computed(() => {
 }
 
 .memories-button {
-  background-color: #3C7EFF;
+  background: linear-gradient(135deg, #ff9a76 0%, #ff7979 100%);
   color: #fff;
   padding: 20rpx 40rpx;
   border-radius: 40rpx;
   font-size: 28rpx;
-  font-weight: 500;
+  font-weight: 600;
+  box-shadow: 0 8rpx 16rpx rgba(255, 154, 118, 0.3);
 }
 </style>

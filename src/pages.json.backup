@@ -1,0 +1,125 @@
+{
+  "pages": [
+    {
+      "path": "pages/index/index",
+      "style": {
+        "navigationBarTitleText": "首页",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/album/index",
+      "style": {
+        "navigationBarTitleText": "相册",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/health/index",
+      "style": {
+        "navigationBarTitleText": "健康",
+        "navigationStyle": "custom"
+      }
+    },
+    {
+      "path": "pages/profile/index",
+      "style": {
+        "navigationBarTitleText": "我的",
+        "navigationStyle": "custom"
+      }
+    }
+  ],
+  "subPackages": [
+    {
+      "root": "packageA",
+      "name": "records",
+      "pages": [
+        {
+          "path": "pages/activities",
+          "style": {
+            "navigationBarTitleText": "全部动态",
+            "navigationStyle": "default"
+          }
+        },
+        {
+          "path": "pages/feeding",
+          "style": {
+            "navigationBarTitleText": "喂食记录",
+            "navigationStyle": "default"
+          }
+        },
+        {
+          "path": "pages/walking",
+          "style": {
+            "navigationBarTitleText": "散步记录",
+            "navigationStyle": "default"
+          }
+        },
+        {
+          "path": "pages/more",
+          "style": {
+            "navigationBarTitleText": "更多功能",
+            "navigationStyle": "default"
+          }
+        }
+      ]
+    },
+    {
+      "root": "packageD",
+      "name": "profile",
+      "pages": [
+        {
+          "path": "pages/edit",
+          "style": {
+            "navigationBarTitleText": "编辑宠物信息",
+            "navigationStyle": "custom"
+          }
+        }
+      ]
+    }
+  ],
+  "preloadRule": {
+    "pages/index/index": {
+      "network": "all",
+      "packages": ["records"]
+    }
+  },
+  "globalStyle": {
+    "navigationBarTextStyle": "black",
+    "navigationBarTitleText": "Paw-some Moments",
+    "navigationBarBackgroundColor": "#F8F8F8",
+    "backgroundColor": "#F8F8F8"
+  },
+  "tabBar": {
+    "color": "#7A7E83",
+    "selectedColor": "#ff943d",
+    "borderStyle": "black",
+    "backgroundColor": "#ffffff",
+    "list": [
+      {
+        "pagePath": "pages/index/index",
+        "text": "首页",
+        "iconPath": "static/tabbar/shouye1.png",
+        "selectedIconPath": "static/tabbar/shouye.png"
+      },
+      {
+        "pagePath": "pages/album/index",
+        "text": "相册",
+        "iconPath": "static/tabbar/xiangce1.png",
+        "selectedIconPath": "static/tabbar/xiangce.png"
+      },
+      {
+        "pagePath": "pages/health/index",
+        "text": "健康",
+        "iconPath": "static/tabbar/shequ1.png",
+        "selectedIconPath": "static/tabbar/shequ.png"
+      },
+      {
+        "pagePath": "pages/profile/index",
+        "text": "我的",
+        "iconPath": "static/tabbar/wode1.png",
+        "selectedIconPath": "static/tabbar/wode.png"
+      }
+    ]
+  }
+}
