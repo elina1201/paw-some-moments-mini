@@ -39,7 +39,7 @@
         
         <!-- 空状态 -->
         <view v-else-if="feedingRecords.length === 0" class="empty-state card">
-          <image src="/static/images/empty-record.png" class="empty-icon" mode="aspectFit"></image>
+          <image src="/static/images/empty-record.svg" class="empty-icon" mode="aspectFit"></image>
           <text class="empty-text">还没有喂食记录</text>
           <text class="empty-hint">点击上方按钮添加第一条记录吧</text>
         </view>
@@ -113,8 +113,8 @@
 
 <script setup>
 import { ref, computed, onMounted } from 'vue';
-import { usePetStore } from '@/stores/pet';
-import { useRecordStore } from '@/stores/record';
+import { usePetStore } from '@/stores/pet-api';
+import { useRecordStore } from '@/stores/record-api';
 import { RECORD_TYPES } from '@/constants';
 
 // 使用 Store

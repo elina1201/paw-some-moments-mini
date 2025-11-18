@@ -136,12 +136,12 @@ export const RECORD_TYPE_LABELS: Record<string, string> = {
  * 记录类型图标
  */
 export const RECORD_TYPE_ICONS: Record<string, string> = {
-  [RECORD_TYPES.FEEDING]: '/static/icons/feeding.png',
-  [RECORD_TYPES.WALKING]: '/static/icons/walking.png',
-  [RECORD_TYPES.BATH]: '/static/icons/bath.png',
-  [RECORD_TYPES.GROOMING]: '/static/icons/grooming.png',
-  [RECORD_TYPES.TRAINING]: '/static/icons/training.png',
-  [RECORD_TYPES.PLAY]: '/static/icons/play.png'
+  [RECORD_TYPES.FEEDING]: '/static/icons/feeding.svg',
+  [RECORD_TYPES.WALKING]: '/static/icons/walking.svg',
+  [RECORD_TYPES.BATH]: '/static/icons/bath.svg',
+  [RECORD_TYPES.GROOMING]: '/static/icons/grooming.svg',
+  [RECORD_TYPES.TRAINING]: '/static/icons/training.svg',
+  [RECORD_TYPES.PLAY]: '/static/icons/play.svg'
 };
 
 /**

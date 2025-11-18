@@ -19,7 +19,7 @@
     
     <!-- 错误状态 -->
     <view v-else-if="error" class="error-container">
-      <image src="/static/images/error.png" class="error-icon" mode="aspectFit"></image>
+      <image src="/static/images/error.svg" class="error-icon" mode="aspectFit"></image>
       <text class="error-text">{{ error }}</text>
       <view class="retry-button" @tap="loadData">
         <text>重试</text>

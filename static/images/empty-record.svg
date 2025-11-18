@@ -1,0 +1,8 @@
+<!-- Empty Record Icon -->
+<svg width="200" height="200" viewBox="0 0 200 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <rect x="40" y="60" width="120" height="100" rx="10" stroke="#ff9a76" stroke-width="3" opacity="0.3"/>
+  <path d="M60 100H140M60 120H120M60 140H100" stroke="#ff9a76" stroke-width="2" stroke-linecap="round" opacity="0.5"/>
+  <circle cx="100" cy="40" r="15" stroke="#ff9a76" stroke-width="3" opacity="0.4"/>
+  <path d="M90 35L110 45M110 35L90 45" stroke="#ff9a76" stroke-width="2" opacity="0.6"/>
+  <path d="M70 50L130 50" stroke="#ff9a76" stroke-width="2" opacity="0.3"/>
+</svg>

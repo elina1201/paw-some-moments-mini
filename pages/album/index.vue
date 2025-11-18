@@ -7,7 +7,7 @@
           <!-- <view class="back-button" @tap="navigateBack">
             <image src="/static/icons/arrow-left.png" mode="aspectFit"></image>
           </view> -->
-          <text class="header-title">球球的相册</text>
+          <text class="header-title">{{ currentPet?.name || '宠物' }}的相册</text>
         </view>
         <view class="header-right">
           <view class="icon-button" @tap="toggleViewMode">
@@ -32,8 +32,14 @@
       </view>
     </view>
 
+    <!-- 加载状态 -->
+    <view v-if="loading" class="loading-state">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">加载相册中...</text>
+    </view>
+
     <!-- 相册内容 -->
-    <view class="album-content">
+    <view v-else class="album-content">
       <!-- 选项卡 -->
       <view class="tabs">
         <view class="tabs-list">
@@ -123,12 +129,23 @@
 </template>
 
 <script setup>
-import { ref, computed } from 'vue';
+import { ref, computed, onMounted } from 'vue';
+import { usePetStore } from '@/stores/pet-api';
+import { useAlbumStore } from '@/stores/album-api';
+
+// 使用 Store
+const petStore = usePetStore();
+const albumStore = useAlbumStore();
 
 // 状态
 const activeFilter = ref('全部');
 const viewMode = ref('grid');
 const activeTab = ref('photos');
+
+// 计算属性
+const currentPet = computed(() => petStore.currentPet);
+const photos = computed(() => albumStore.photos);
+const loading = computed(() => albumStore.loading);
 
 // 导航方法
 const navigateBack = () => {
@@ -153,68 +170,41 @@ const createMemories = () => {
   });
 };
 
-// 模拟相册数据
-const photos = ref([
-  {
-    id: 1,
-    url: "/static/images/shuijiao1.png",
-    date: "2024-01-15",
-    tags: ["睡觉", "可爱"],
-    likes: 12,
-    description: "球球今天睡得好香"
-  },
-  {
-    id: 2,
-    url: "/static/images/wanshua1.png",
-    date: "2024-01-14",
-    tags: ["玩耍", "活泼"],
-    likes: 8,
-    description: "和新玩具玩得很开心"
-  },
-  {
-    id: 3,
-    url: "/static/images/xizao1.png",
-    date: "2024-01-13",
-    tags: ["洗澡", "干净"],
-    likes: 15,
-    description: "洗澡后毛茸茸的"
-  },
-  {
-    id: 4,
-    url: "/static/images/chifan1.png",
-    date: "2024-01-12",
-    tags: ["吃饭", "美食"],
-    likes: 6,
-    description: "今天的小鱼干真香"
-  },
-  {
-    id: 5,
-    url: "/static/images/pet-hero.jpg",
-    date: "2024-01-11",
-    tags: ["散步", "户外"],
-    likes: 20,
-    description: "公园里的阳光很温暖"
-  },
-  {
-    id: 6,
-    url: "/static/images/header-pattern.png",
-    date: "2024-01-10",
-    tags: ["睡觉", "萌"],
-    likes: 25,
-    description: "窝在毯子里的小天使"
-  }
-]);
+// 获取所有标签
+const allTags = computed(() => {
+  const tagsSet = new Set();
+  photos.value.forEach(photo => {
+    photo.tags.forEach(tag => tagsSet.add(tag));
+  });
+  return ['全部', ...Array.from(tagsSet)];
+});
 
 // 标签列表
-const tags = ref(["全部", "睡觉", "玩耍", "洗澡", "吃饭", "散步"]);
+const tags = computed(() => allTags.value);
 
 // 过滤后的照片
 const filteredPhotos = computed(() => {
   if (activeFilter.value === '全部') {
     return photos.value;
   } else {
-    return photos.value.filter(photo => photo.tags.includes(activeFilter.value));
+    return albumStore.getPhotosByTag(activeFilter.value);
   }
+});
+
+// 加载相册数据
+const loadAlbumData = async () => {
+  if (!currentPet.value) {
+    await petStore.loadPets();
+  }
+  
+  if (currentPet.value) {
+    await albumStore.loadPhotos(currentPet.value.id);
+  }
+};
+
+// 页面加载时获取数据
+onMounted(() => {
+  loadAlbumData();
 });
 </script>
 
@@ -581,5 +571,35 @@ const filteredPhotos = computed(() => {
   border-radius: 40rpx;
   font-size: 28rpx;
   font-weight: 500;
+}
+
+/* 加载状态 */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 200rpx 40rpx;
+}
+
+.loading-spinner {
+  width: 80rpx;
+  height: 80rpx;
+  border: 6rpx solid rgba(60, 126, 255, 0.2);
+  border-top-color: #3C7EFF;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-text {
+  margin-top: 24rpx;
+  font-size: 28rpx;
+  color: #666;
 }
 </style>

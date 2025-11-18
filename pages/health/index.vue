@@ -16,8 +16,14 @@
       </view>
     </view>
 
+    <!-- 加载状态 -->
+    <view v-if="healthStore.loading" class="loading-state">
+      <view class="loading-spinner"></view>
+      <text class="loading-text">加载健康数据中...</text>
+    </view>
+
     <!-- 主要内容 -->
-    <view class="content-container">
+    <view v-else class="content-container">
       <!-- 健康概览卡片 -->
       <view class="health-overview-card">
         <view class="overview-header">
@@ -26,23 +32,23 @@
               <image src="/static/icons/heart.png" mode="aspectFit"></image>
             </view>
             <view class="title-text">
-              <text class="title">球球健康状态</text>
-              <text class="subtitle">整体状况良好</text>
+              <text class="title">{{ currentPet?.name || '宠物' }}健康状态</text>
+              <text class="subtitle">{{ getHealthStatusText() }}</text>
             </view>
           </view>
-          <view class="status-badge">健康</view>
+          <view class="status-badge" :class="getHealthStatusClass()">{{ getHealthStatusText() }}</view>
         </view>
         <view class="overview-stats">
           <view class="stat-item">
-            <text class="stat-value">4.2</text>
+            <text class="stat-value">{{ healthStats.weight.toFixed(1) }}</text>
             <text class="stat-label">体重(kg)</text>
           </view>
           <view class="stat-item">
-            <text class="stat-value">2</text>
+            <text class="stat-value">{{ healthStats.reminders }}</text>
             <text class="stat-label">待提醒</text>
           </view>
           <view class="stat-item">
-            <text class="stat-value">15</text>
+            <text class="stat-value">{{ healthStats.daysSinceLastCheckup }}</text>
             <text class="stat-label">天前检查</text>
           </view>
         </view>
@@ -197,7 +203,13 @@
 </template>
 
 <script setup>
-import { ref } from 'vue';
+import { ref, computed, onMounted } from 'vue';
+import { usePetStore } from '@/stores/pet-api';
+import { useHealthStore } from '@/stores/health-api';
+
+// 使用 Store
+const petStore = usePetStore();
+const healthStore = useHealthStore();
 
 // 标签页配置
 const tabs = [
@@ -210,61 +222,43 @@ const tabs = [
 // 当前激活的标签
 const activeTab = ref('vaccines');
 
-// 模拟疫苗记录数据
-const vaccineRecords = ref([
-  {
-    id: 1,
-    name: "狂犬疫苗",
-    date: "2024-01-10",
-    nextDue: "2025-01-10",
-    status: "completed"
-  },
-  {
-    id: 2,
-    name: "三联疫苗",
-    date: "2023-12-15",
-    nextDue: "2024-12-15",
-    status: "due_soon"
-  },
-  {
-    id: 3,
-    name: "驱虫",
-    date: "2023-11-20",
-    nextDue: "2024-02-20",
-    status: "overdue"
-  }
-]);
+// 计算属性 - 真实数据
+const currentPet = computed(() => petStore.currentPet);
 
-// 模拟体重记录数据
-const weightRecords = ref([
-  { date: "2024-01-15", weight: 4.2 },
-  { date: "2024-01-01", weight: 4.0 },
-  { date: "2023-12-15", weight: 3.8 },
-  { date: "2023-12-01", weight: 3.6 },
-  { date: "2023-11-15", weight: 3.4 }
-]);
+const vaccineRecords = computed(() => {
+  if (!currentPet.value) return [];
+  return healthStore.getVaccinesByPetId(currentPet.value.id);
+});
 
-// 模拟医疗记录数据
-const medicalRecords = ref([
-  {
-    id: 1,
-    date: "2024-01-08",
-    type: "常规检查",
-    doctor: "张医生",
-    clinic: "宠爱动物医院",
-    notes: "身体状况良好，建议定期驱虫",
-    status: "normal"
-  },
-  {
-    id: 2,
-    date: "2023-12-20",
-    type: "感冒治疗",
-    doctor: "李医生",
-    clinic: "宠爱动物医院",
-    notes: "轻微上呼吸道感染，已开药",
-    status: "treated"
-  }
-]);
+const weightRecords = computed(() => {
+  if (!currentPet.value) return [];
+  return healthStore.getWeightsByPetId(currentPet.value.id);
+});
+
+const medicalRecords = computed(() => {
+  if (!currentPet.value) return [];
+  return healthStore.getMedicalsByPetId(currentPet.value.id);
+});
+
+const overdueVaccines = computed(() => healthStore.overdueVaccines);
+const dueSoonVaccines = computed(() => healthStore.dueSoonVaccines);
+
+const weightTrend = computed(() => {
+  if (!currentPet.value) return null;
+  return healthStore.weightTrend(currentPet.value.id);
+});
+
+const healthStats = computed(() => {
+  const trend = weightTrend.value;
+  const overdueCount = overdueVaccines.value.length;
+  const dueSoonCount = dueSoonVaccines.value.length;
+  
+  return {
+    weight: trend?.current || 0,
+    reminders: overdueCount + dueSoonCount,
+    daysSinceLastCheckup: 15 // 这里可以计算实际的最近检查天数
+  };
+});
 
 // 根据状态获取样式类
 const getStatusClass = (status) => {
@@ -324,6 +318,38 @@ const scheduleCheckup = () => {
     icon: 'none'
   });
 };
+
+// 获取健康状态文本
+const getHealthStatusText = () => {
+  const overdueCount = overdueVaccines.value.length;
+  if (overdueCount > 0) return '需要关注';
+  if (dueSoonVaccines.value.length > 0) return '即将到期';
+  return '健康状况良好';
+};
+
+// 获取健康状态样式类
+const getHealthStatusClass = () => {
+  const overdueCount = overdueVaccines.value.length;
+  if (overdueCount > 0) return 'status-warning';
+  if (dueSoonVaccines.value.length > 0) return 'status-attention';
+  return 'status-healthy';
+};
+
+// 加载健康数据
+const loadHealthData = async () => {
+  if (!currentPet.value) {
+    await petStore.loadPets();
+  }
+  
+  if (currentPet.value) {
+    await healthStore.loadHealthData(currentPet.value.id);
+  }
+};
+
+// 页面加载时获取数据
+onMounted(() => {
+  loadHealthData();
+});
 </script>
 
 <style>
@@ -753,5 +779,51 @@ const scheduleCheckup = () => {
 .secondary-button {
   background-color: #f3f4f6;
   color: #333;
+}
+
+/* 加载状态 */
+.loading-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 200rpx 40rpx;
+}
+
+.loading-spinner {
+  width: 80rpx;
+  height: 80rpx;
+  border: 6rpx solid rgba(60, 126, 255, 0.2);
+  border-top-color: #3C7EFF;
+  border-radius: 50%;
+  animation: spin 1s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.loading-text {
+  margin-top: 24rpx;
+  font-size: 28rpx;
+  color: #666;
+}
+
+/* 健康状态样式 */
+.status-healthy {
+  background-color: #e6f7ee;
+  color: #10b981;
+}
+
+.status-attention {
+  background-color: #fef3c7;
+  color: #f59e0b;
+}
+
+.status-warning {
+  background-color: #fee2e2;
+  color: #ef4444;
 }
 </style>
